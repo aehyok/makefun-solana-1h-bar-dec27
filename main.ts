@@ -79,7 +79,7 @@ await runBars({
     if (state.warmingUp || state.equity <= 0n) return [];
 
     const active = new Set([...bookA, ...bookB]);
-    const targetBps = active.size === 0 ? 0 : Math.min(2500, Math.floor(9900 / active.size));
+    const targetBps = active.size === 0 ? 0 : active.size === 1 ? 1500 : Math.min(2500, Math.floor(9900 / active.size));
     const tolerance = (state.equity * 3n) / 100n;
     const sells: SellInput[] = [];
     const buys: (BuyInput & { notional_quote_units: bigint })[] = [];
